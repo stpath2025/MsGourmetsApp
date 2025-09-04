@@ -1,0 +1,349 @@
+import type { Express } from "express";
+import { createServer, type Server } from "http";
+import Stripe from "stripe";
+import { storage } from "./storage";
+import { setupAuth, isAuthenticated } from "./replitAuth";
+import { insertProductSchema, insertCategorySchema, insertOrderSchema } from "@shared/schema";
+import { z } from "zod";
+
+if (!process.env.STRIPE_SECRET_KEY) {
+  throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY. Please add it to your secrets.');
+}
+
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
+  apiVersion: "2023-10-16",
+});
+
+export async function registerRoutes(app: Express): Promise<Server> {
+  // Auth middleware
+  await setupAuth(app);
+
+  // Auth routes
+  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      res.json(user);
+    } catch (error) {
+      console.error("Error fetching user:", error);
+      res.status(500).json({ message: "Failed to fetch user" });
+    }
+  });
+
+  // Initialize data route
+  app.post("/api/init-data", async (req, res) => {
+    try {
+      // Create categories
+      const categoriesData = [
+        { name: "Le Cookie du Moment", slug: "cookie-moment", description: "Notre création quotidienne unique" },
+        { name: "Les Cookies Fourrés", slug: "cookies-fourres", description: "Onctueux et généreux en garniture" },
+        { name: "Les Cookies Gourmets", slug: "cookies-gourmets", description: "Nos recettes d'exception" },
+        { name: "Les Cookies Pizzas", slug: "cookies-pizzas", description: "Format familial pour 8 personnes" },
+      ];
+
+      for (const categoryData of categoriesData) {
+        try {
+          await storage.createCategory(categoryData);
+        } catch (error) {
+          // Category might already exist
+        }
+      }
+
+      // Get categories for products
+      const categories = await storage.getCategories();
+      const categoryMap = categories.reduce((acc, cat) => {
+        acc[cat.slug] = cat.id;
+        return acc;
+      }, {} as Record<string, string>);
+
+      // Create products
+      const productsData = [
+        {
+          name: "Noisette Gourmande",
+          slug: "noisette-gourmande",
+          description: "Pâte à cookie aux brisures de chocolat au lait, praliné noisette, chocolat noisette et noisettes caramélisées.",
+          price: "12.90",
+          categoryId: categoryMap["cookie-moment"],
+          imageUrl: "https://images.unsplash.com/photo-1570197788417-0e82375c9371?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+          ingredients: "Farine, beurre de Bretagne, œufs frais, chocolat au lait, noisettes, praliné noisette",
+          allergens: ["Œufs", "Fruits à coque", "Lactose", "Gluten"],
+          isFeatured: true,
+          stock: 50,
+        },
+        {
+          name: "Pistache Caramel",
+          slug: "pistache-caramel",
+          description: "Pâte à cookie aux brisures de pistaches concassées, pâte à tartiner pistache, caramel vanille, pistaches.",
+          price: "11.90",
+          categoryId: categoryMap["cookies-gourmets"],
+          imageUrl: "https://images.unsplash.com/photo-1486427944299-d1955d23e34d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+          ingredients: "Farine, beurre de Bretagne, œufs frais, pistaches, pâte à tartiner pistache, caramel vanille",
+          allergens: ["Œufs", "Fruits à coque", "Lactose", "Gluten"],
+          stock: 30,
+        },
+        {
+          name: "Noix de Pécan",
+          slug: "noix-de-pecan",
+          description: "Pâte à cookie aux brisures de chocolat au lait, praliné noix de pécan, caramel vanille, noix de pécan caramélisées.",
+          price: "10.90",
+          categoryId: categoryMap["cookies-gourmets"],
+          imageUrl: "https://images.unsplash.com/photo-1583743089695-4b816a340f82?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+          ingredients: "Farine, beurre de Bretagne, œufs frais, chocolat au lait, noix de pécan, caramel vanille",
+          allergens: ["Œufs", "Fruits à coque", "Lactose", "Gluten"],
+          stock: 25,
+        },
+        {
+          name: "Tout-Choco Bueno",
+          slug: "tout-choco-bueno",
+          description: "L'explosion chocolatée ultime avec des morceaux de Kinder Bueno.",
+          price: "13.90",
+          categoryId: categoryMap["cookies-fourres"],
+          imageUrl: "https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+          ingredients: "Farine, beurre de Bretagne, œufs frais, chocolat, Kinder Bueno",
+          allergens: ["Œufs", "Fruits à coque", "Lactose", "Gluten"],
+          stock: 20,
+        },
+        {
+          name: "Cookie Pizza Familiale",
+          slug: "cookie-pizza-familiale",
+          description: "Cookie géant au chocolat pour partager en famille (8 personnes).",
+          price: "24.90",
+          categoryId: categoryMap["cookies-pizzas"],
+          imageUrl: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+          ingredients: "Farine, beurre de Bretagne, œufs frais, chocolat au lait, pépites de chocolat",
+          allergens: ["Œufs", "Lactose", "Gluten"],
+          stock: 10,
+        },
+      ];
+
+      for (const productData of productsData) {
+        try {
+          await storage.createProduct(productData);
+        } catch (error) {
+          // Product might already exist
+        }
+      }
+
+      res.json({ message: "Data initialized successfully" });
+    } catch (error) {
+      console.error("Error initializing data:", error);
+      res.status(500).json({ message: "Error initializing data" });
+    }
+  });
+
+  // Public API routes
+  app.get("/api/categories", async (req, res) => {
+    try {
+      const categories = await storage.getCategories();
+      res.json(categories);
+    } catch (error) {
+      console.error("Error fetching categories:", error);
+      res.status(500).json({ message: "Error fetching categories" });
+    }
+  });
+
+  app.get("/api/products", async (req, res) => {
+    try {
+      const { categoryId } = req.query;
+      let products;
+      
+      if (categoryId) {
+        products = await storage.getProductsByCategory(categoryId as string);
+      } else {
+        products = await storage.getProducts();
+      }
+      
+      res.json(products);
+    } catch (error) {
+      console.error("Error fetching products:", error);
+      res.status(500).json({ message: "Error fetching products" });
+    }
+  });
+
+  app.get("/api/products/featured", async (req, res) => {
+    try {
+      const product = await storage.getFeaturedProduct();
+      res.json(product);
+    } catch (error) {
+      console.error("Error fetching featured product:", error);
+      res.status(500).json({ message: "Error fetching featured product" });
+    }
+  });
+
+  app.get("/api/products/:slug", async (req, res) => {
+    try {
+      const product = await storage.getProductBySlug(req.params.slug);
+      if (!product) {
+        return res.status(404).json({ message: "Product not found" });
+      }
+      res.json(product);
+    } catch (error) {
+      console.error("Error fetching product:", error);
+      res.status(500).json({ message: "Error fetching product" });
+    }
+  });
+
+  // Protected routes - Cart
+  app.get("/api/cart", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const cartItems = await storage.getCartItems(userId);
+      res.json(cartItems);
+    } catch (error) {
+      console.error("Error fetching cart:", error);
+      res.status(500).json({ message: "Error fetching cart" });
+    }
+  });
+
+  app.post("/api/cart", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { productId, quantity } = req.body;
+      
+      const cartItem = await storage.addToCart({
+        userId,
+        productId,
+        quantity: quantity || 1,
+      });
+      
+      res.json(cartItem);
+    } catch (error) {
+      console.error("Error adding to cart:", error);
+      res.status(500).json({ message: "Error adding to cart" });
+    }
+  });
+
+  app.put("/api/cart/:productId", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { productId } = req.params;
+      const { quantity } = req.body;
+      
+      await storage.updateCartItemQuantity(userId, productId, quantity);
+      res.json({ message: "Cart updated successfully" });
+    } catch (error) {
+      console.error("Error updating cart:", error);
+      res.status(500).json({ message: "Error updating cart" });
+    }
+  });
+
+  app.delete("/api/cart/:productId", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { productId } = req.params;
+      
+      await storage.removeFromCart(userId, productId);
+      res.json({ message: "Item removed from cart" });
+    } catch (error) {
+      console.error("Error removing from cart:", error);
+      res.status(500).json({ message: "Error removing from cart" });
+    }
+  });
+
+  // Protected routes - Orders
+  app.get("/api/orders", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const orders = await storage.getUserOrders(userId);
+      res.json(orders);
+    } catch (error) {
+      console.error("Error fetching orders:", error);
+      res.status(500).json({ message: "Error fetching orders" });
+    }
+  });
+
+  app.post("/api/orders", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const orderData = insertOrderSchema.parse({ ...req.body, userId });
+      
+      const order = await storage.createOrder(orderData);
+      
+      // Add order items from cart
+      const cartItems = await storage.getCartItems(userId);
+      for (const item of cartItems) {
+        await storage.addOrderItem({
+          orderId: order.id,
+          productId: item.productId,
+          quantity: item.quantity,
+          unitPrice: item.product.price,
+          totalPrice: (parseFloat(item.product.price) * item.quantity).toString(),
+        });
+      }
+      
+      // Clear cart after creating order
+      await storage.clearCart(userId);
+      
+      res.json(order);
+    } catch (error) {
+      console.error("Error creating order:", error);
+      res.status(500).json({ message: "Error creating order" });
+    }
+  });
+
+  // Stripe payment routes
+  app.post("/api/create-payment-intent", isAuthenticated, async (req: any, res) => {
+    try {
+      const { amount, orderId } = req.body;
+      
+      const paymentIntent = await stripe.paymentIntents.create({
+        amount: Math.round(amount * 100), // Convert to cents
+        currency: "eur",
+        metadata: {
+          orderId: orderId || "",
+        },
+      });
+      
+      // Update order with payment intent ID if orderId provided
+      if (orderId) {
+        await storage.updateOrderPayment(orderId, paymentIntent.id, "pending");
+      }
+      
+      res.json({ clientSecret: paymentIntent.client_secret });
+    } catch (error: any) {
+      console.error("Error creating payment intent:", error);
+      res.status(500).json({ message: "Error creating payment intent: " + error.message });
+    }
+  });
+
+  app.post("/api/webhook/stripe", express.raw({ type: "application/json" }), async (req, res) => {
+    const sig = req.headers["stripe-signature"];
+    let event;
+
+    try {
+      event = stripe.webhooks.constructEvent(req.body, sig as string, process.env.STRIPE_WEBHOOK_SECRET!);
+    } catch (err: any) {
+      console.error("Webhook signature verification failed:", err.message);
+      return res.status(400).send(`Webhook Error: ${err.message}`);
+    }
+
+    if (event.type === "payment_intent.succeeded") {
+      const paymentIntent = event.data.object;
+      const orderId = paymentIntent.metadata.orderId;
+      
+      if (orderId) {
+        await storage.updateOrderPayment(orderId, paymentIntent.id, "succeeded");
+      }
+    }
+
+    res.json({ received: true });
+  });
+
+  // Contact form
+  app.post("/api/contact", async (req, res) => {
+    try {
+      const { firstName, lastName, email, subject, message } = req.body;
+      
+      // In a real app, you'd send an email or store the contact form submission
+      console.log("Contact form submission:", { firstName, lastName, email, subject, message });
+      
+      res.json({ message: "Message envoyé avec succès" });
+    } catch (error) {
+      console.error("Error processing contact form:", error);
+      res.status(500).json({ message: "Erreur lors de l'envoi du message" });
+    }
+  });
+
+  const httpServer = createServer(app);
+  return httpServer;
+}
