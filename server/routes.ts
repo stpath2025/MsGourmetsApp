@@ -1,4 +1,5 @@
 import type { Express } from "express";
+import express from "express";
 import { createServer, type Server } from "http";
 import Stripe from "stripe";
 import { storage } from "./storage";
@@ -6,13 +7,15 @@ import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertProductSchema, insertCategorySchema, insertOrderSchema } from "@shared/schema";
 import { z } from "zod";
 
-if (!process.env.STRIPE_SECRET_KEY) {
-  throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY. Please add it to your secrets.');
+// Initialize Stripe only if API key is available
+let stripe: Stripe | null = null;
+if (process.env.STRIPE_SECRET_KEY) {
+  stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
+    apiVersion: "2025-08-27.basil",
+  });
+} else {
+  console.warn('Stripe not initialized: STRIPE_SECRET_KEY not found. Payment features will be disabled.');
 }
-
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-  apiVersion: "2023-10-16",
-});
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
@@ -262,13 +265,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Add order items from cart
       const cartItems = await storage.getCartItems(userId);
       for (const item of cartItems) {
-        await storage.addOrderItem({
-          orderId: order.id,
-          productId: item.productId,
-          quantity: item.quantity,
-          unitPrice: item.product.price,
-          totalPrice: (parseFloat(item.product.price) * item.quantity).toString(),
-        });
+        // Get product details for pricing
+        const product = await storage.getProduct(item.productId!);
+        if (product) {
+          await storage.addOrderItem({
+            orderId: order.id,
+            productId: item.productId,
+            quantity: item.quantity,
+            unitPrice: product.price,
+            totalPrice: (parseFloat(product.price) * item.quantity).toString(),
+          });
+        }
       }
       
       // Clear cart after creating order
@@ -284,6 +291,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Stripe payment routes
   app.post("/api/create-payment-intent", isAuthenticated, async (req: any, res) => {
     try {
+      if (!stripe) {
+        return res.status(503).json({ message: "Payment processing not available" });
+      }
+      
       const { amount, orderId } = req.body;
       
       const paymentIntent = await stripe.paymentIntents.create({
@@ -307,6 +318,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   app.post("/api/webhook/stripe", express.raw({ type: "application/json" }), async (req, res) => {
+    if (!stripe) {
+      return res.status(503).json({ message: "Stripe not configured" });
+    }
+    
     const sig = req.headers["stripe-signature"];
     let event;
 

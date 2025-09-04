@@ -162,7 +162,7 @@ export class DatabaseStorage implements IStorage {
     const [existingItem] = await db
       .select()
       .from(cartItems)
-      .where(and(eq(cartItems.userId, item.userId), eq(cartItems.productId, item.productId)));
+      .where(and(eq(cartItems.userId, item.userId!), eq(cartItems.productId, item.productId!)));
 
     if (existingItem) {
       // Update quantity

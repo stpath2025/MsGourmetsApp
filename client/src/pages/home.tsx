@@ -9,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { useEffect } from "react";
+import type { Product, Category } from "@shared/schema";
 
 export default function Home() {
   const { toast } = useToast();
@@ -22,11 +23,11 @@ export default function Home() {
     },
   });
 
-  const { data: featuredProduct, isLoading: featuredLoading } = useQuery({
+  const { data: featuredProduct, isLoading: featuredLoading } = useQuery<Product>({
     queryKey: ["/api/products/featured"],
   });
 
-  const { data: categories = [], isLoading: categoriesLoading } = useQuery({
+  const { data: categories = [], isLoading: categoriesLoading } = useQuery<Category[]>({
     queryKey: ["/api/categories"],
   });
 
@@ -125,7 +126,7 @@ export default function Home() {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {categories.map((category) => (
+              {categories.map((category: Category) => (
                 <Link key={category.id} href={`/shop?category=${category.slug}`}>
                   <Card className="group cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-105">
                     <CardContent className="p-6 text-center">
