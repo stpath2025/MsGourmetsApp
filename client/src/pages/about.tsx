@@ -39,22 +39,16 @@ export default function About() {
               </div>
               <div>
                 <h2 className="text-3xl font-serif font-bold text-foreground mb-6">
-                  La Naissance d'une Passion
+                  Notre Histoire
                 </h2>
                 <p className="text-muted-foreground mb-6 leading-relaxed">
-                  MS Gourmets est né en 2023 de la rencontre entre Marie et Sophie, deux passionnées 
-                  de pâtisserie qui partageaient la même vision : créer des cookies d'exception qui 
-                  révolutionneraient l'art de la gourmandise en France.
+                  Nous c'est MS ! Et tout a commencé dans notre cuisine, autour d'un four chaud, d'un parfum de vanille et de chocolat, et de rires partagés avec nos proches. Chaque fournée de cookies était l'occasion de rassembler, de créer des souvenirs et d'offrir un petit moment de bonheur.
                 </p>
                 <p className="text-muted-foreground mb-6 leading-relaxed">
-                  Installées dans le cœur historique de Valenciennes, nous avons transformé un ancien 
-                  atelier en laboratoire de création culinaire, où chaque recette est pensée, testée 
-                  et perfectionnée avec un souci du détail obsessionnel.
+                  Portés par l'enthousiasme de notre entourage, nous avons décidé de donner vie à ce rêve : transformer notre passion en une aventure artisanale. Nous avons travaillé pendant plus d'an pour avoir LA recette qu'on attendait ! Et oui ! Ce ne sont que des Cookies certes, mais croyez-moi pour avoir une pâte à cookie de rêve ce n'est pas si facile !
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  Notre philosophie est simple : utiliser uniquement les meilleurs ingrédients, 
-                  respecter les techniques artisanales traditionnelles tout en apportant une touche 
-                  d'innovation qui fait la signature unique de MS Gourmets.
+                  Ma formation d'hygiène validée, mon atelier installé : Nous sommes prêts à vous régaler !
                 </p>
               </div>
             </div>
@@ -62,27 +56,26 @@ export default function About() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div className="order-2 lg:order-1">
                 <h2 className="text-3xl font-serif font-bold text-foreground mb-6">
-                  Notre Engagement Artisanal
+                  Notre Engagement
                 </h2>
-                <p className="text-muted-foreground mb-6 leading-relaxed">
-                  Chaque cookie MS Gourmets est façonné à la main dans notre atelier valenciennois. 
-                  Nous privilégions les circuits courts et travaillons avec des producteurs locaux 
-                  pour sourcer nos ingrédients premium : beurre de Bretagne, œufs frais de nos 
-                  partenaires régionaux, chocolat d'exception.
+                <p className="text-muted-foreground mb-8 leading-relaxed">
+                  Pour nous, un cookie n'est pas qu'une gourmandise : c'est un sourire, une pause réconfortante dans votre journée.
                 </p>
-                <p className="text-muted-foreground mb-6 leading-relaxed">
-                  Notre méthode de production respecte des temps de repos et de maturation qui 
-                  permettent aux saveurs de se développer pleinement. C'est ce qui donne à nos 
-                  cookies cette texture unique et ces arômes profonds que nos clients apprécient tant.
+                <p className="text-muted-foreground mb-8 leading-relaxed">
+                  Nous espérons que nos douceurs sauront vous transmettre cette même joie qui nous animent à chaque fournée.
+                </p>
+                <p className="text-muted-foreground mb-8 leading-relaxed">
+                  Merci de faire partie de cette belle aventure.
+                  Hâte de vous régaler 🎉
                 </p>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="text-center p-4">
                     <div className="text-3xl font-bold text-primary mb-2">100%</div>
-                    <p className="text-sm text-muted-foreground">Artisanal</p>
+                    <p className="text-sm text-muted-foreground">Fait Maison</p>
                   </div>
                   <div className="text-center p-4">
                     <div className="text-3xl font-bold text-primary mb-2">0</div>
-                    <p className="text-sm text-muted-foreground">Conservateur</p>
+                    <p className="text-sm text-muted-foreground">Sucre Raffiné</p>
                   </div>
                 </div>
               </div>

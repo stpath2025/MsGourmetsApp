@@ -17,10 +17,12 @@ export default function HeroSection() {
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-5xl md:text-7xl font-serif font-bold text-foreground mb-6" data-testid="text-hero-title">
-            Cookies <span className="text-primary">Artisanaux</span>
+            Bienvenue chez <span className="text-primary">MS Gourmets</span> !
           </h1>
-          <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-2xl mx-auto" data-testid="text-hero-subtitle">
-            Livrés en 24h à Valenciennes - Faits chaque jour avec amour, sans sucres raffinés
+          <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl mx-auto" data-testid="text-hero-subtitle">
+            Ici tu trouveras de délicieux cookies... Bien plus qu'un Cookie... une véritable pâtisserie !
+            Préparé fraîchement sans sucres raffinés avec des ingrédients de qualité ! 
+            Tous nos pralinés, nos pâtes à tartiner et nos caramels sont faits maison.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/shop">

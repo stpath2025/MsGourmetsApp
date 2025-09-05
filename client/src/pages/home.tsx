@@ -45,10 +45,9 @@ export default function Home() {
               Bienvenue chez MS Gourmets
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-              Découvrez l'art de la pâtisserie artisanale à travers nos cookies d'exception, 
-              préparés avec amour dans notre atelier valenciennois. Chaque cookie est une 
-              création unique, confectionnée à partir d'ingrédients de première qualité 
-              pour vous offrir une expérience gustative inoubliable.
+              Ici tu trouveras de délicieux cookies... Bien plus qu'un Cookie... une véritable pâtisserie !
+              Préparé fraîchement sans sucres raffinés avec des ingrédients de qualité ! 
+              Tous nos pralinés, nos pâtes à tartiner et nos caramels sont faits maison.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
               <div className="text-center">
@@ -208,15 +207,8 @@ export default function Home() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div>
                 <h2 className="text-4xl font-serif font-bold text-foreground mb-6">Notre Histoire</h2>
-                <p className="text-muted-foreground mb-6 leading-relaxed">
-                  MS Gourmets est né de la passion de Marie et Sophie pour la pâtisserie artisanale. 
-                  Installées à Valenciennes, nous avons créé notre atelier avec une mission simple : 
-                  révolutionner l'univers du cookie en France.
-                </p>
                 <p className="text-muted-foreground mb-8 leading-relaxed">
-                  Chaque jour, nous sélectionnons les meilleurs ingrédients pour créer des cookies 
-                  uniques, alliant tradition française et innovations gourmandes. Notre expertise 
-                  nous permet de vous proposer des créations exclusives qui raviront vos papilles.
+                  Nous c'est MS ! Et tout a commencé dans notre cuisine, autour d'un four chaud, d'un parfum de vanille et de chocolat, et de rires partagés avec nos proches. Chaque fournée de cookies était l'occasion de rassembler, de créer des souvenirs et d'offrir un petit moment de bonheur.
                 </p>
                 <Link href="/about">
                   <Button variant="outline" size="lg" data-testid="button-about">
