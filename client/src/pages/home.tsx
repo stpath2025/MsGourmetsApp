@@ -37,6 +37,46 @@ export default function Home() {
       
       <HeroSection />
       
+      {/* Introduction Section */}
+      <section className="py-16 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="text-3xl font-serif font-bold text-foreground mb-6">
+              Bienvenue chez MS Gourmets
+            </h2>
+            <p className="text-lg text-muted-foreground leading-relaxed mb-8">
+              Découvrez l'art de la pâtisserie artisanale à travers nos cookies d'exception, 
+              préparés avec amour dans notre atelier valenciennois. Chaque cookie est une 
+              création unique, confectionnée à partir d'ingrédients de première qualité 
+              pour vous offrir une expérience gustative inoubliable.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+              <div className="text-center">
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i className="fas fa-cookie-bite text-2xl text-primary"></i>
+                </div>
+                <h3 className="font-serif font-semibold text-lg mb-2">Artisanal</h3>
+                <p className="text-muted-foreground text-sm">Fait main avec passion</p>
+              </div>
+              <div className="text-center">
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i className="fas fa-leaf text-2xl text-primary"></i>
+                </div>
+                <h3 className="font-serif font-semibold text-lg mb-2">Ingrédients Premium</h3>
+                <p className="text-muted-foreground text-sm">Sélectionnés avec soin</p>
+              </div>
+              <div className="text-center">
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i className="fas fa-heart text-2xl text-primary"></i>
+                </div>
+                <h3 className="font-serif font-semibold text-lg mb-2">Avec Amour</h3>
+                <p className="text-muted-foreground text-sm">Chaque cookie est unique</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
       {/* Featured Product Section */}
       <section className="py-20 bg-card">
         <div className="container mx-auto px-4">
@@ -157,6 +197,150 @@ export default function Home() {
                 Commander Maintenant
               </Button>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Notre Histoire Section */}
+      <section className="py-20 bg-card">
+        <div className="container mx-auto px-4">
+          <div className="max-w-6xl mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              <div>
+                <h2 className="text-4xl font-serif font-bold text-foreground mb-6">Notre Histoire</h2>
+                <p className="text-muted-foreground mb-6 leading-relaxed">
+                  MS Gourmets est né de la passion de Marie et Sophie pour la pâtisserie artisanale. 
+                  Installées à Valenciennes, nous avons créé notre atelier avec une mission simple : 
+                  révolutionner l'univers du cookie en France.
+                </p>
+                <p className="text-muted-foreground mb-8 leading-relaxed">
+                  Chaque jour, nous sélectionnons les meilleurs ingrédients pour créer des cookies 
+                  uniques, alliant tradition française et innovations gourmandes. Notre expertise 
+                  nous permet de vous proposer des créations exclusives qui raviront vos papilles.
+                </p>
+                <Link href="/about">
+                  <Button variant="outline" size="lg" data-testid="button-about">
+                    <i className="fas fa-book-open mr-2"></i>
+                    Découvrir Notre Histoire
+                  </Button>
+                </Link>
+              </div>
+              <div className="relative">
+                <img 
+                  src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                  alt="Notre atelier MS Gourmets" 
+                  className="w-full h-96 object-cover rounded-2xl shadow-xl"
+                  data-testid="img-about-preview"
+                />
+                <div className="absolute inset-0 bg-primary/10 rounded-2xl"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Avis Clients Section */}
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-serif font-bold text-foreground mb-4">Avis Clients</h2>
+            <p className="text-muted-foreground text-lg">Ce que nos clients disent de nos créations</p>
+          </div>
+          
+          {/* Reviews Display */}
+          <div className="max-w-4xl mx-auto mb-12">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <Card>
+                <CardContent className="p-6">
+                  <div className="flex items-center mb-4">
+                    <div className="flex text-yellow-400">
+                      {[...Array(5)].map((_, i) => (
+                        <i key={i} className="fas fa-star"></i>
+                      ))}
+                    </div>
+                  </div>
+                  <p className="text-muted-foreground mb-4 italic">
+                    "Des cookies absolument délicieux ! La texture est parfaite et les saveurs sont 
+                    incroyables. Je recommande vivement !"
+                  </p>
+                  <div className="flex items-center">
+                    <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                      <i className="fas fa-user text-primary"></i>
+                    </div>
+                    <div>
+                      <p className="font-semibold text-sm">Marie L.</p>
+                      <p className="text-xs text-muted-foreground">Cliente vérifiée</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardContent className="p-6">
+                  <div className="flex items-center mb-4">
+                    <div className="flex text-yellow-400">
+                      {[...Array(5)].map((_, i) => (
+                        <i key={i} className="fas fa-star"></i>
+                      ))}
+                    </div>
+                  </div>
+                  <p className="text-muted-foreground mb-4 italic">
+                    "Mes enfants adorent ! Chaque commande est une fête. Merci pour ces moments 
+                    de bonheur gourmand."
+                  </p>
+                  <div className="flex items-center">
+                    <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                      <i className="fas fa-user text-primary"></i>
+                    </div>
+                    <div>
+                      <p className="font-semibold text-sm">Pierre D.</p>
+                      <p className="text-xs text-muted-foreground">Client fidèle</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardContent className="p-6">
+                  <div className="flex items-center mb-4">
+                    <div className="flex text-yellow-400">
+                      {[...Array(5)].map((_, i) => (
+                        <i key={i} className="fas fa-star"></i>
+                      ))}
+                    </div>
+                  </div>
+                  <p className="text-muted-foreground mb-4 italic">
+                    "Une découverte extraordinaire ! La qualité artisanale se ressent dans chaque 
+                    bouchée. Bravo !"
+                  </p>
+                  <div className="flex items-center">
+                    <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                      <i className="fas fa-user text-primary"></i>
+                    </div>
+                    <div>
+                      <p className="font-semibold text-sm">Sarah M.</p>
+                      <p className="text-xs text-muted-foreground">Nouvelle cliente</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+
+          {/* Leave Review Call-to-Action */}
+          <div className="text-center">
+            <div className="max-w-2xl mx-auto">
+              <h3 className="text-2xl font-serif font-semibold mb-4">Partagez votre expérience</h3>
+              <p className="text-muted-foreground mb-6">
+                Vous avez goûté nos cookies ? Nous adorerions connaître votre avis !
+              </p>
+              <Link href="/shop">
+                <Button size="lg" data-testid="button-leave-review">
+                  <i className="fas fa-star mr-2"></i>
+                  Laisser un Avis
+                </Button>
+              </Link>
+            </div>
           </div>
         </div>
       </section>

@@ -14,7 +14,9 @@ export default function Header() {
 
   const navigation = [
     { name: "Accueil", href: "/", current: location === "/" },
+    { name: "Produits", href: "/products", current: location === "/products" },
     { name: "Boutique", href: "/shop", current: location === "/shop" },
+    { name: "À propos", href: "/about", current: location === "/about" },
     { name: "Contact", href: "/contact", current: location === "/contact" },
     ...(isAuthenticated ? [{ name: "Mon Espace", href: "/dashboard", current: location === "/dashboard" }] : []),
   ];
