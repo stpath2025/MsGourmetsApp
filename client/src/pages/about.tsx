@@ -146,47 +146,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* Team Section */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center mb-16">
-            <h2 className="text-4xl font-serif font-bold text-foreground mb-6">L'Équipe</h2>
-            <p className="text-muted-foreground text-lg">
-              Les artisanes derrière vos cookies préférés
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto">
-            <Card>
-              <CardContent className="p-8 text-center">
-                <div className="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <i className="fas fa-user text-3xl text-primary"></i>
-                </div>
-                <h3 className="text-xl font-serif font-semibold mb-2">Marie</h3>
-                <p className="text-primary font-medium mb-4">Co-fondatrice & Chef Pâtissière</p>
-                <p className="text-muted-foreground">
-                  Diplômée de l'École Ferrandi, Marie apporte son expertise technique et sa 
-                  créativité débordante pour imaginer nos recettes signatures.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardContent className="p-8 text-center">
-                <div className="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <i className="fas fa-user text-3xl text-primary"></i>
-                </div>
-                <h3 className="text-xl font-serif font-semibold mb-2">Sophie</h3>
-                <p className="text-primary font-medium mb-4">Co-fondatrice & Responsable Qualité</p>
-                <p className="text-muted-foreground">
-                  Passionnée par l'excellence, Sophie veille à ce que chaque cookie respecte 
-                  nos standards de qualité les plus exigeants.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
 
       {/* Call to Action */}
       <section className="py-20 bg-card">

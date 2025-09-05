@@ -31,6 +31,21 @@ export default function Home() {
     queryKey: ["/api/categories"],
   });
 
+  const getCategoryImage = (slug: string) => {
+    switch (slug) {
+      case 'cookies-gourmets':
+        return '/api/assets/Screenshot_2025-08-26-14-45-37-322_com.google.android.apps.messaging_1757042755220.jpg';
+      case 'cookies-fourres':
+        return '/api/assets/Screenshot_2025-08-26-14-44-47-935_com.google.android.apps.messaging_1757042755508.jpg';
+      case 'cookies-pizzas':
+        return '/api/assets/Screenshot_2025-08-26-14-45-18-951_com.google.android.apps.messaging_1757042755333.jpg';
+      case 'cookie-moment':
+        return '/api/assets/Screenshot_2025-08-26-14-44-52-207_com.google.android.apps.messaging_1757042755479.jpg';
+      default:
+        return '/api/assets/Screenshot_2025-08-26-14-44-52-207_com.google.android.apps.messaging_1757042755479.jpg';
+    }
+  };
+
   return (
     <div className="min-h-screen">
       <Header />
@@ -149,8 +164,8 @@ export default function Home() {
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-serif font-bold text-foreground mb-4">Notre Boutique</h2>
-            <p className="text-muted-foreground text-lg">Découvrez nos délicieuses créations artisanales</p>
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-foreground mb-4">Notre Boutique</h2>
+            <p className="text-muted-foreground text-lg sm:text-xl max-w-2xl mx-auto">Découvrez nos délicieuses créations artisanales</p>
           </div>
           
           {categoriesLoading ? (
@@ -164,23 +179,29 @@ export default function Home() {
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
               {categories.map((category: Category) => (
                 <Link key={category.id} href={`/shop?category=${category.slug}`}>
-                  <Card className="group cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-105">
-                    <CardContent className="p-6 text-center">
-                      <div className="text-4xl mb-4">
-                        {category.slug === 'cookie-moment' && '🍪'}
-                        {category.slug === 'cookies-fourres' && '🥜'}
-                        {category.slug === 'cookies-gourmets' && '✨'}
-                        {category.slug === 'cookies-pizzas' && '🍕'}
+                  <Card className="group cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-105 overflow-hidden">
+                    <div className="relative h-48 sm:h-56 lg:h-64 overflow-hidden">
+                      <img 
+                        src={getCategoryImage(category.slug)} 
+                        alt={category.name}
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                        data-testid={`img-category-${category.slug}`}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                      <div className="absolute bottom-4 left-4 right-4 text-white">
+                        <h3 className="text-xl sm:text-2xl font-serif font-bold mb-2" data-testid={`text-category-${category.slug}`}>
+                          {category.name}
+                        </h3>
                       </div>
-                      <h3 className="text-xl font-serif font-semibold text-foreground mb-2" data-testid={`text-category-${category.slug}`}>
-                        {category.name}
-                      </h3>
-                      <p className="text-muted-foreground mb-4">{category.description}</p>
-                      <Button variant="outline" className="w-full" data-testid={`button-category-${category.slug}`}>
-                        Découvrir
+                    </div>
+                    <CardContent className="p-4 sm:p-6">
+                      <p className="text-muted-foreground text-sm sm:text-base mb-4 line-clamp-2">{category.description}</p>
+                      <Button variant="outline" className="w-full text-sm sm:text-base" data-testid={`button-category-${category.slug}`}>
+                        <span className="font-serif">Découvrir</span>
+                        <i className="fas fa-arrow-right ml-2 text-xs"></i>
                       </Button>
                     </CardContent>
                   </Card>

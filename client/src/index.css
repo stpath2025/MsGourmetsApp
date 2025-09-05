@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Caveat:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -37,7 +37,7 @@
   --sidebar-border: hsl(35, 30%, 85%);
   --sidebar-ring: hsl(30, 85%, 55%);
   --font-sans: 'Inter', sans-serif;
-  --font-serif: 'Playfair Display', serif;
+  --font-serif: 'Caveat', cursive;
   --font-mono: 'Menlo', monospace;
   --radius: 0.75rem;
   --shadow-2xs: 0px 2px 0px 0px hsl(30, 85%, 55% / 0.00);
@@ -111,5 +111,67 @@
   .nav-sticky {
     backdrop-filter: blur(10px);
     background: rgba(245, 240, 230, 0.95);
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  @media (max-width: 640px) {
+    .container {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    
+    /* Hero adjustments for mobile */
+    .text-7xl {
+      font-size: 2.5rem;
+      line-height: 1.1;
+    }
+    
+    .text-6xl {
+      font-size: 2.25rem;
+      line-height: 1.1;
+    }
+    
+    .text-5xl {
+      font-size: 2rem;
+      line-height: 1.1;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    /* Extra small devices */
+    .text-4xl {
+      font-size: 1.75rem;
+    }
+    
+    .text-2xl {
+      font-size: 1.25rem;
+    }
+    
+    .py-20 {
+      padding-top: 3rem;
+      padding-bottom: 3rem;
+    }
+    
+    .mb-16 {
+      margin-bottom: 2rem;
+    }
+  }
+  
+  /* Handwritten/Cookie style enhancements */
+  .font-serif {
+    font-family: 'Caveat', cursive;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  
+  /* Smooth animations for cards */
+  .group:hover .group-hover\:scale-110 {
+    transform: scale(1.1);
   }
 }
