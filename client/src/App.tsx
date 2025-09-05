@@ -13,6 +13,7 @@ import Checkout from "@/pages/checkout";
 import Account from "@/pages/account";
 import Contact from "@/pages/contact";
 import Dashboard from "@/pages/dashboard";
+import AdminDashboard from "@/pages/admin-dashboard";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -33,6 +34,7 @@ function Router() {
           <Route path="/checkout" component={Checkout} />
           <Route path="/account" component={Account} />
           <Route path="/dashboard" component={Dashboard} />
+          <Route path="/admin" component={AdminDashboard} />
           <Route path="/contact" component={Contact} />
           <Route component={NotFound} />
         </>

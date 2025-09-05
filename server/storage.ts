@@ -107,6 +107,12 @@ export interface IStorage {
   logActivity(activity: InsertActivityLog): Promise<ActivityLog>;
   getActivityLogs(limit?: number): Promise<ActivityLog[]>;
   getAdminActivityLogs(adminId: string): Promise<ActivityLog[]>;
+
+  // Admin operations
+  getAdminStats(): Promise<any>;
+  getAllUsers(): Promise<User[]>;
+  updateUserRole(userId: string, role: string): Promise<User>;
+  getAllReviewsForAdmin(): Promise<Review[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -559,6 +565,71 @@ export class DatabaseStorage implements IStorage {
       .from(activityLogs)
       .where(eq(activityLogs.adminId, adminId))
       .orderBy(desc(activityLogs.createdAt));
+  }
+
+  // Admin operations
+  async getAdminStats(): Promise<any> {
+    // Get total orders
+    const totalOrders = await db.select().from(orders);
+    
+    // Get total revenue
+    const totalRevenue = totalOrders.reduce((sum, order) => 
+      sum + parseFloat(order.total || "0"), 0
+    );
+    
+    // Get total users
+    const totalUsers = await db.select().from(users);
+    
+    // Get pending orders
+    const pendingOrders = totalOrders.filter(order => order.status === 'pending');
+    
+    // Get monthly stats
+    const currentMonth = new Date();
+    currentMonth.setDate(1);
+    
+    const monthlyOrders = totalOrders.filter(order => 
+      order.createdAt && new Date(order.createdAt) >= currentMonth
+    );
+    
+    const monthlyRevenue = monthlyOrders.reduce((sum, order) => 
+      sum + parseFloat(order.total || "0"), 0
+    );
+    
+    const newUsers = totalUsers.filter(user => 
+      user.createdAt && new Date(user.createdAt) >= currentMonth
+    );
+
+    return {
+      totalOrders: totalOrders.length,
+      totalRevenue: totalRevenue.toString(),
+      totalUsers: totalUsers.length,
+      pendingOrders: pendingOrders.length,
+      monthlyOrders: monthlyOrders.length,
+      monthlyRevenue: monthlyRevenue.toString(),
+      newUsers: newUsers.length,
+    };
+  }
+
+  async getAllUsers(): Promise<User[]> {
+    return await db.select().from(users).orderBy(desc(users.createdAt));
+  }
+
+  async updateUserRole(userId: string, role: string): Promise<User> {
+    const [user] = await db
+      .update(users)
+      .set({ role, updatedAt: new Date() })
+      .where(eq(users.id, userId))
+      .returning();
+    return user;
+  }
+
+  async getAllReviewsForAdmin(): Promise<Review[]> {
+    return await db
+      .select()
+      .from(reviews)
+      .leftJoin(users, eq(reviews.userId, users.id))
+      .leftJoin(products, eq(reviews.productId, products.id))
+      .orderBy(desc(reviews.createdAt)) as any;
   }
 }
 

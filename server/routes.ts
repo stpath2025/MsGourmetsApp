@@ -685,6 +685,112 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Admin stats for dashboard
+  app.get("/api/admin/stats", isAuthenticated, isAdmin, async (req: any, res) => {
+    try {
+      const stats = await storage.getAdminStats();
+      res.json(stats);
+    } catch (error) {
+      console.error("Error fetching admin stats:", error);
+      res.status(500).json({ message: "Error fetching admin stats" });
+    }
+  });
+
+  // Get all users for admin
+  app.get("/api/admin/users", isAuthenticated, isAdmin, async (req: any, res) => {
+    try {
+      const users = await storage.getAllUsers();
+      res.json(users);
+    } catch (error) {
+      console.error("Error fetching all users:", error);
+      res.status(500).json({ message: "Error fetching users" });
+    }
+  });
+
+  // Update user role
+  app.patch("/api/admin/users/:id/role", isAuthenticated, isAdmin, async (req: any, res) => {
+    try {
+      const { id } = req.params;
+      const { role } = req.body;
+      const adminId = req.user.claims.sub;
+      
+      const user = await storage.updateUserRole(id, role);
+      
+      // Log activity
+      await storage.logActivity({
+        adminId,
+        action: "update_role",
+        targetType: "user",
+        targetId: id,
+        details: { newRole: role },
+      });
+      
+      res.json(user);
+    } catch (error) {
+      console.error("Error updating user role:", error);
+      res.status(500).json({ message: "Error updating user role" });
+    }
+  });
+
+  // Get all reviews for admin
+  app.get("/api/admin/reviews", isAuthenticated, isAdmin, async (req: any, res) => {
+    try {
+      const reviews = await storage.getAllReviewsForAdmin();
+      res.json(reviews);
+    } catch (error) {
+      console.error("Error fetching all reviews:", error);
+      res.status(500).json({ message: "Error fetching reviews" });
+    }
+  });
+
+  // Approve review
+  app.post("/api/admin/reviews/:id/approve", isAuthenticated, isAdmin, async (req: any, res) => {
+    try {
+      const { id } = req.params;
+      const adminId = req.user.claims.sub;
+      
+      const review = await storage.moderateReview(id, true, adminId);
+      
+      // Log activity
+      await storage.logActivity({
+        adminId,
+        action: "approve",
+        targetType: "review",
+        targetId: id,
+        details: { approved: true },
+      });
+      
+      res.json(review);
+    } catch (error) {
+      console.error("Error approving review:", error);
+      res.status(500).json({ message: "Error approving review" });
+    }
+  });
+
+  // Reject review
+  app.post("/api/admin/reviews/:id/reject", isAuthenticated, isAdmin, async (req: any, res) => {
+    try {
+      const { id } = req.params;
+      const adminId = req.user.claims.sub;
+      
+      const review = await storage.moderateReview(id, false, adminId);
+      
+      // Log activity
+      await storage.logActivity({
+        adminId,
+        action: "reject",
+        targetType: "review",
+        targetId: id,
+        details: { approved: false },
+      });
+      
+      res.json(review);
+    } catch (error) {
+      console.error("Error rejecting review:", error);
+      res.status(500).json({ message: "Error rejecting review" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
