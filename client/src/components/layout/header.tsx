@@ -16,6 +16,7 @@ export default function Header() {
     { name: "Accueil", href: "/", current: location === "/" },
     { name: "Boutique", href: "/shop", current: location === "/shop" },
     { name: "Contact", href: "/contact", current: location === "/contact" },
+    ...(isAuthenticated ? [{ name: "Mon Espace", href: "/dashboard", current: location === "/dashboard" }] : []),
   ];
 
   return (
