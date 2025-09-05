@@ -5,6 +5,11 @@ import {
   orders,
   orderItems,
   cartItems,
+  favorites,
+  reviews,
+  invoices,
+  notifications,
+  activityLogs,
   type User,
   type UpsertUser,
   type Product,
@@ -17,9 +22,19 @@ import {
   type InsertOrderItem,
   type CartItem,
   type InsertCartItem,
+  type Favorite,
+  type InsertFavorite,
+  type Review,
+  type InsertReview,
+  type Invoice,
+  type InsertInvoice,
+  type Notification,
+  type InsertNotification,
+  type ActivityLog,
+  type InsertActivityLog,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, and, desc } from "drizzle-orm";
+import { eq, and, desc, gte, lte } from "drizzle-orm";
 
 export interface IStorage {
   // User operations (required for Replit Auth)
@@ -54,6 +69,44 @@ export interface IStorage {
   getOrder(id: string): Promise<Order | undefined>;
   updateOrderStatus(id: string, status: string): Promise<Order>;
   updateOrderPayment(id: string, paymentIntentId: string, paymentStatus: string): Promise<Order>;
+  getAllOrders(): Promise<Order[]>; // For admin dashboard
+  getOrdersWithFilters(status?: string, startDate?: Date, endDate?: Date): Promise<Order[]>;
+
+  // Favorites operations
+  getUserFavorites(userId: string): Promise<Favorite[]>;
+  addToFavorites(favorite: InsertFavorite): Promise<Favorite>;
+  removeFromFavorites(userId: string, productId: string): Promise<void>;
+  isProductFavorite(userId: string, productId: string): Promise<boolean>;
+
+  // Reviews operations
+  getProductReviews(productId: string, approved?: boolean): Promise<Review[]>;
+  getUserReviews(userId: string): Promise<Review[]>;
+  createReview(review: InsertReview): Promise<Review>;
+  updateReview(id: string, updates: Partial<Review>): Promise<Review>;
+  moderateReview(id: string, approved: boolean, moderatorId: string): Promise<Review>;
+  getPendingReviews(): Promise<Review[]>; // For admin moderation
+  deleteReview(id: string): Promise<void>;
+
+  // Invoice operations
+  createInvoice(invoice: InsertInvoice): Promise<Invoice>;
+  getInvoiceByOrderId(orderId: string): Promise<Invoice | undefined>;
+  getUserInvoices(userId: string): Promise<Invoice[]>;
+  updateInvoiceStatus(id: string, status: string): Promise<Invoice>;
+  getAllInvoices(): Promise<Invoice[]>; // For admin dashboard
+  markInvoicePaid(id: string): Promise<Invoice>;
+
+  // Notification operations
+  createNotification(notification: InsertNotification): Promise<Notification>;
+  getUserNotifications(userId: string): Promise<Notification[]>;
+  markNotificationRead(id: string): Promise<void>;
+  markAllNotificationsRead(userId: string): Promise<void>;
+  deleteNotification(id: string): Promise<void>;
+  getUnreadNotificationCount(userId: string): Promise<number>;
+
+  // Activity log operations (for admin audit)
+  logActivity(activity: InsertActivityLog): Promise<ActivityLog>;
+  getActivityLogs(limit?: number): Promise<ActivityLog[]>;
+  getAdminActivityLogs(adminId: string): Promise<ActivityLog[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -246,6 +299,266 @@ export class DatabaseStorage implements IStorage {
       .where(eq(orders.id, id))
       .returning();
     return order;
+  }
+
+  async getAllOrders(): Promise<Order[]> {
+    return await db
+      .select()
+      .from(orders)
+      .orderBy(desc(orders.createdAt));
+  }
+
+  async getOrdersWithFilters(status?: string, startDate?: Date, endDate?: Date): Promise<Order[]> {
+    let conditions = [];
+    if (status) conditions.push(eq(orders.status, status));
+    if (startDate) conditions.push(gte(orders.createdAt, startDate));
+    if (endDate) conditions.push(lte(orders.createdAt, endDate));
+
+    const query = db.select().from(orders).orderBy(desc(orders.createdAt));
+    
+    if (conditions.length > 0) {
+      return await query.where(and(...conditions));
+    }
+    return await query;
+  }
+
+  // Favorites operations
+  async getUserFavorites(userId: string): Promise<Favorite[]> {
+    return await db
+      .select({
+        id: favorites.id,
+        userId: favorites.userId,
+        productId: favorites.productId,
+        createdAt: favorites.createdAt,
+        product: products,
+      })
+      .from(favorites)
+      .leftJoin(products, eq(favorites.productId, products.id))
+      .where(eq(favorites.userId, userId))
+      .orderBy(desc(favorites.createdAt)) as any;
+  }
+
+  async addToFavorites(favorite: InsertFavorite): Promise<Favorite> {
+    const [newFavorite] = await db.insert(favorites).values(favorite).returning();
+    return newFavorite;
+  }
+
+  async removeFromFavorites(userId: string, productId: string): Promise<void> {
+    await db
+      .delete(favorites)
+      .where(and(eq(favorites.userId, userId), eq(favorites.productId, productId)));
+  }
+
+  async isProductFavorite(userId: string, productId: string): Promise<boolean> {
+    const [favorite] = await db
+      .select()
+      .from(favorites)
+      .where(and(eq(favorites.userId, userId), eq(favorites.productId, productId)));
+    return !!favorite;
+  }
+
+  // Reviews operations
+  async getProductReviews(productId: string, approved: boolean = true): Promise<Review[]> {
+    let conditions = [eq(reviews.productId, productId)];
+    if (approved !== undefined) {
+      conditions.push(eq(reviews.isApproved, approved));
+    }
+
+    return await db
+      .select({
+        ...reviews,
+        user: users,
+      })
+      .from(reviews)
+      .leftJoin(users, eq(reviews.userId, users.id))
+      .where(and(...conditions))
+      .orderBy(desc(reviews.createdAt)) as any;
+  }
+
+  async getUserReviews(userId: string): Promise<Review[]> {
+    return await db
+      .select({
+        ...reviews,
+        product: products,
+      })
+      .from(reviews)
+      .leftJoin(products, eq(reviews.productId, products.id))
+      .where(eq(reviews.userId, userId))
+      .orderBy(desc(reviews.createdAt)) as any;
+  }
+
+  async createReview(review: InsertReview): Promise<Review> {
+    const [newReview] = await db.insert(reviews).values(review).returning();
+    return newReview;
+  }
+
+  async updateReview(id: string, updates: Partial<Review>): Promise<Review> {
+    const [review] = await db
+      .update(reviews)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(reviews.id, id))
+      .returning();
+    return review;
+  }
+
+  async moderateReview(id: string, approved: boolean, moderatorId: string): Promise<Review> {
+    const [review] = await db
+      .update(reviews)
+      .set({ 
+        isApproved: approved, 
+        moderatedBy: moderatorId, 
+        moderatedAt: new Date(),
+        updatedAt: new Date() 
+      })
+      .where(eq(reviews.id, id))
+      .returning();
+    return review;
+  }
+
+  async getPendingReviews(): Promise<Review[]> {
+    return await db
+      .select({
+        ...reviews,
+        user: users,
+        product: products,
+      })
+      .from(reviews)
+      .leftJoin(users, eq(reviews.userId, users.id))
+      .leftJoin(products, eq(reviews.productId, products.id))
+      .where(eq(reviews.isApproved, false))
+      .orderBy(desc(reviews.createdAt)) as any;
+  }
+
+  async deleteReview(id: string): Promise<void> {
+    await db.delete(reviews).where(eq(reviews.id, id));
+  }
+
+  // Invoice operations
+  async createInvoice(invoice: InsertInvoice): Promise<Invoice> {
+    // Generate invoice number
+    const count = await db.select().from(invoices);
+    const invoiceNumber = `INV-${new Date().getFullYear()}-${String(count.length + 1).padStart(4, '0')}`;
+    
+    const [newInvoice] = await db
+      .insert(invoices)
+      .values({ ...invoice, invoiceNumber })
+      .returning();
+    return newInvoice;
+  }
+
+  async getInvoiceByOrderId(orderId: string): Promise<Invoice | undefined> {
+    const [invoice] = await db
+      .select()
+      .from(invoices)
+      .where(eq(invoices.orderId, orderId));
+    return invoice;
+  }
+
+  async getUserInvoices(userId: string): Promise<Invoice[]> {
+    return await db
+      .select()
+      .from(invoices)
+      .where(eq(invoices.userId, userId))
+      .orderBy(desc(invoices.createdAt));
+  }
+
+  async updateInvoiceStatus(id: string, status: string): Promise<Invoice> {
+    const [invoice] = await db
+      .update(invoices)
+      .set({ status, updatedAt: new Date() })
+      .where(eq(invoices.id, id))
+      .returning();
+    return invoice;
+  }
+
+  async getAllInvoices(): Promise<Invoice[]> {
+    return await db
+      .select({
+        ...invoices,
+        user: users,
+      })
+      .from(invoices)
+      .leftJoin(users, eq(invoices.userId, users.id))
+      .orderBy(desc(invoices.createdAt)) as any;
+  }
+
+  async markInvoicePaid(id: string): Promise<Invoice> {
+    const [invoice] = await db
+      .update(invoices)
+      .set({ 
+        status: "paid", 
+        paidAt: new Date(),
+        updatedAt: new Date() 
+      })
+      .where(eq(invoices.id, id))
+      .returning();
+    return invoice;
+  }
+
+  // Notification operations
+  async createNotification(notification: InsertNotification): Promise<Notification> {
+    const [newNotification] = await db.insert(notifications).values(notification).returning();
+    return newNotification;
+  }
+
+  async getUserNotifications(userId: string): Promise<Notification[]> {
+    return await db
+      .select()
+      .from(notifications)
+      .where(eq(notifications.userId, userId))
+      .orderBy(desc(notifications.createdAt));
+  }
+
+  async markNotificationRead(id: string): Promise<void> {
+    await db
+      .update(notifications)
+      .set({ isRead: true })
+      .where(eq(notifications.id, id));
+  }
+
+  async markAllNotificationsRead(userId: string): Promise<void> {
+    await db
+      .update(notifications)
+      .set({ isRead: true })
+      .where(eq(notifications.userId, userId));
+  }
+
+  async deleteNotification(id: string): Promise<void> {
+    await db.delete(notifications).where(eq(notifications.id, id));
+  }
+
+  async getUnreadNotificationCount(userId: string): Promise<number> {
+    const result = await db
+      .select()
+      .from(notifications)
+      .where(and(eq(notifications.userId, userId), eq(notifications.isRead, false)));
+    return result.length;
+  }
+
+  // Activity log operations
+  async logActivity(activity: InsertActivityLog): Promise<ActivityLog> {
+    const [newActivity] = await db.insert(activityLogs).values(activity).returning();
+    return newActivity;
+  }
+
+  async getActivityLogs(limit: number = 100): Promise<ActivityLog[]> {
+    return await db
+      .select({
+        ...activityLogs,
+        admin: users,
+      })
+      .from(activityLogs)
+      .leftJoin(users, eq(activityLogs.adminId, users.id))
+      .orderBy(desc(activityLogs.createdAt))
+      .limit(limit) as any;
+  }
+
+  async getAdminActivityLogs(adminId: string): Promise<ActivityLog[]> {
+    return await db
+      .select()
+      .from(activityLogs)
+      .where(eq(activityLogs.adminId, adminId))
+      .orderBy(desc(activityLogs.createdAt));
   }
 }
 
