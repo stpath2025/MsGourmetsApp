@@ -32,7 +32,7 @@ export default function Header() {
                   <img 
                     src={logoPath} 
                     alt="MS Gourmets Logo" 
-                    className="h-12 w-auto object-contain"
+                    className="h-16 w-16 object-cover rounded-full shadow-lg border-2 border-primary/20"
                     data-testid="img-logo"
                   />
                 </div>
