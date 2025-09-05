@@ -4,7 +4,16 @@ import { createServer, type Server } from "http";
 import Stripe from "stripe";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
-import { insertProductSchema, insertCategorySchema, insertOrderSchema } from "@shared/schema";
+import { 
+  insertProductSchema, 
+  insertCategorySchema, 
+  insertOrderSchema,
+  insertFavoriteSchema,
+  insertReviewSchema,
+  insertInvoiceSchema,
+  insertNotificationSchema,
+  insertActivityLogSchema
+} from "@shared/schema";
 import { z } from "zod";
 
 // Initialize Stripe only if API key is available
@@ -356,6 +365,323 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error processing contact form:", error);
       res.status(500).json({ message: "Erreur lors de l'envoi du message" });
+    }
+  });
+
+  // Favorites routes
+  app.get("/api/favorites", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const favorites = await storage.getUserFavorites(userId);
+      res.json(favorites);
+    } catch (error) {
+      console.error("Error fetching favorites:", error);
+      res.status(500).json({ message: "Error fetching favorites" });
+    }
+  });
+
+  app.post("/api/favorites", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { productId } = req.body;
+      
+      const favorite = await storage.addToFavorites({
+        userId,
+        productId,
+      });
+      
+      res.json(favorite);
+    } catch (error) {
+      console.error("Error adding to favorites:", error);
+      res.status(500).json({ message: "Error adding to favorites" });
+    }
+  });
+
+  app.delete("/api/favorites/:productId", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { productId } = req.params;
+      
+      await storage.removeFromFavorites(userId, productId);
+      res.json({ message: "Removed from favorites" });
+    } catch (error) {
+      console.error("Error removing from favorites:", error);
+      res.status(500).json({ message: "Error removing from favorites" });
+    }
+  });
+
+  app.get("/api/favorites/:productId/check", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { productId } = req.params;
+      
+      const isFavorite = await storage.isProductFavorite(userId, productId);
+      res.json({ isFavorite });
+    } catch (error) {
+      console.error("Error checking favorite:", error);
+      res.status(500).json({ message: "Error checking favorite" });
+    }
+  });
+
+  // Reviews routes
+  app.get("/api/products/:productId/reviews", async (req, res) => {
+    try {
+      const { productId } = req.params;
+      const reviews = await storage.getProductReviews(productId, true); // Only approved reviews
+      res.json(reviews);
+    } catch (error) {
+      console.error("Error fetching reviews:", error);
+      res.status(500).json({ message: "Error fetching reviews" });
+    }
+  });
+
+  app.get("/api/reviews", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const reviews = await storage.getUserReviews(userId);
+      res.json(reviews);
+    } catch (error) {
+      console.error("Error fetching user reviews:", error);
+      res.status(500).json({ message: "Error fetching user reviews" });
+    }
+  });
+
+  app.post("/api/reviews", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const reviewData = insertReviewSchema.parse({ ...req.body, userId });
+      
+      const review = await storage.createReview(reviewData);
+      
+      // Log activity for admin
+      await storage.logActivity({
+        adminId: userId,
+        action: "create",
+        targetType: "review",
+        targetId: review.id,
+        details: { productId: reviewData.productId, rating: reviewData.rating },
+      });
+      
+      res.json(review);
+    } catch (error) {
+      console.error("Error creating review:", error);
+      res.status(500).json({ message: "Error creating review" });
+    }
+  });
+
+  // Invoices routes
+  app.get("/api/invoices", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const invoices = await storage.getUserInvoices(userId);
+      res.json(invoices);
+    } catch (error) {
+      console.error("Error fetching invoices:", error);
+      res.status(500).json({ message: "Error fetching invoices" });
+    }
+  });
+
+  app.get("/api/invoices/:orderId/order", isAuthenticated, async (req: any, res) => {
+    try {
+      const { orderId } = req.params;
+      const invoice = await storage.getInvoiceByOrderId(orderId);
+      res.json(invoice);
+    } catch (error) {
+      console.error("Error fetching invoice by order:", error);
+      res.status(500).json({ message: "Error fetching invoice" });
+    }
+  });
+
+  // Notifications routes
+  app.get("/api/notifications", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const notifications = await storage.getUserNotifications(userId);
+      res.json(notifications);
+    } catch (error) {
+      console.error("Error fetching notifications:", error);
+      res.status(500).json({ message: "Error fetching notifications" });
+    }
+  });
+
+  app.get("/api/notifications/unread-count", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const count = await storage.getUnreadNotificationCount(userId);
+      res.json({ count });
+    } catch (error) {
+      console.error("Error fetching notification count:", error);
+      res.status(500).json({ message: "Error fetching notification count" });
+    }
+  });
+
+  app.post("/api/notifications/:id/read", isAuthenticated, async (req: any, res) => {
+    try {
+      const { id } = req.params;
+      await storage.markNotificationRead(id);
+      res.json({ message: "Notification marked as read" });
+    } catch (error) {
+      console.error("Error marking notification read:", error);
+      res.status(500).json({ message: "Error marking notification read" });
+    }
+  });
+
+  app.post("/api/notifications/read-all", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      await storage.markAllNotificationsRead(userId);
+      res.json({ message: "All notifications marked as read" });
+    } catch (error) {
+      console.error("Error marking all notifications read:", error);
+      res.status(500).json({ message: "Error marking all notifications read" });
+    }
+  });
+
+  // Admin middleware - check if user has admin role
+  const isAdmin = async (req: any, res: any, next: any) => {
+    try {
+      const user = await storage.getUser(req.user.claims.sub);
+      if (!user || user.role !== "admin") {
+        return res.status(403).json({ message: "Admin access required" });
+      }
+      next();
+    } catch (error) {
+      res.status(500).json({ message: "Error checking admin status" });
+    }
+  };
+
+  // Admin routes
+  app.get("/api/admin/dashboard-stats", isAuthenticated, isAdmin, async (req: any, res) => {
+    try {
+      const orders = await storage.getAllOrders();
+      const pendingReviews = await storage.getPendingReviews();
+      const invoices = await storage.getAllInvoices();
+      
+      const stats = {
+        totalOrders: orders.length,
+        pendingOrders: orders.filter(o => o.status === "pending").length,
+        totalRevenue: orders
+          .filter(o => o.paymentStatus === "succeeded")
+          .reduce((sum, order) => sum + parseFloat(order.total), 0),
+        pendingReviews: pendingReviews.length,
+        unpaidInvoices: invoices.filter(i => i.status !== "paid").length,
+      };
+      
+      res.json(stats);
+    } catch (error) {
+      console.error("Error fetching admin dashboard stats:", error);
+      res.status(500).json({ message: "Error fetching dashboard stats" });
+    }
+  });
+
+  app.get("/api/admin/orders", isAuthenticated, isAdmin, async (req: any, res) => {
+    try {
+      const { status, startDate, endDate } = req.query;
+      let orders;
+      
+      if (status || startDate || endDate) {
+        orders = await storage.getOrdersWithFilters(
+          status as string,
+          startDate ? new Date(startDate as string) : undefined,
+          endDate ? new Date(endDate as string) : undefined
+        );
+      } else {
+        orders = await storage.getAllOrders();
+      }
+      
+      res.json(orders);
+    } catch (error) {
+      console.error("Error fetching admin orders:", error);
+      res.status(500).json({ message: "Error fetching orders" });
+    }
+  });
+
+  app.put("/api/admin/orders/:id/status", isAuthenticated, isAdmin, async (req: any, res) => {
+    try {
+      const { id } = req.params;
+      const { status } = req.body;
+      const adminId = req.user.claims.sub;
+      
+      const order = await storage.updateOrderStatus(id, status);
+      
+      // Create notification for customer
+      await storage.createNotification({
+        userId: order.userId!,
+        type: "order_status",
+        title: "Mise à jour de commande",
+        message: `Votre commande #${order.id.slice(-8)} est maintenant ${status === "delivered" ? "livrée" : status === "confirmed" ? "confirmée" : status}`,
+        relatedId: order.id,
+        relatedType: "order",
+      });
+      
+      // Log admin activity
+      await storage.logActivity({
+        adminId,
+        action: "update",
+        targetType: "order",
+        targetId: id,
+        details: { newStatus: status },
+      });
+      
+      res.json(order);
+    } catch (error) {
+      console.error("Error updating order status:", error);
+      res.status(500).json({ message: "Error updating order status" });
+    }
+  });
+
+  app.get("/api/admin/reviews/pending", isAuthenticated, isAdmin, async (req: any, res) => {
+    try {
+      const reviews = await storage.getPendingReviews();
+      res.json(reviews);
+    } catch (error) {
+      console.error("Error fetching pending reviews:", error);
+      res.status(500).json({ message: "Error fetching pending reviews" });
+    }
+  });
+
+  app.post("/api/admin/reviews/:id/moderate", isAuthenticated, isAdmin, async (req: any, res) => {
+    try {
+      const { id } = req.params;
+      const { approved } = req.body;
+      const adminId = req.user.claims.sub;
+      
+      const review = await storage.moderateReview(id, approved, adminId);
+      
+      // Log activity
+      await storage.logActivity({
+        adminId,
+        action: approved ? "approve" : "reject",
+        targetType: "review",
+        targetId: id,
+        details: { approved },
+      });
+      
+      res.json(review);
+    } catch (error) {
+      console.error("Error moderating review:", error);
+      res.status(500).json({ message: "Error moderating review" });
+    }
+  });
+
+  app.get("/api/admin/invoices", isAuthenticated, isAdmin, async (req: any, res) => {
+    try {
+      const invoices = await storage.getAllInvoices();
+      res.json(invoices);
+    } catch (error) {
+      console.error("Error fetching admin invoices:", error);
+      res.status(500).json({ message: "Error fetching invoices" });
+    }
+  });
+
+  app.get("/api/admin/activity-logs", isAuthenticated, isAdmin, async (req: any, res) => {
+    try {
+      const { limit } = req.query;
+      const logs = await storage.getActivityLogs(limit ? parseInt(limit as string) : 100);
+      res.json(logs);
+    } catch (error) {
+      console.error("Error fetching activity logs:", error);
+      res.status(500).json({ message: "Error fetching activity logs" });
     }
   });
 
