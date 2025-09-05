@@ -39,10 +39,8 @@ export default function Home() {
         return '/api/assets/Screenshot_2025-08-26-14-44-47-935_com.google.android.apps.messaging_1757042755508.jpg';
       case 'cookies-pizzas':
         return '/api/assets/Screenshot_2025-08-26-14-45-18-951_com.google.android.apps.messaging_1757042755333.jpg';
-      case 'cookie-moment':
-        return '/api/assets/Screenshot_2025-08-26-14-44-52-207_com.google.android.apps.messaging_1757042755479.jpg';
       default:
-        return '/api/assets/Screenshot_2025-08-26-14-44-52-207_com.google.android.apps.messaging_1757042755479.jpg';
+        return '/api/assets/Screenshot_2025-08-26-14-45-37-322_com.google.android.apps.messaging_1757042755220.jpg';
     }
   };
 

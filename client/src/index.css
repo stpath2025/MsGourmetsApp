@@ -36,7 +36,7 @@
   --sidebar-accent-foreground: hsl(30, 30%, 15%);
   --sidebar-border: hsl(35, 30%, 85%);
   --sidebar-ring: hsl(30, 85%, 55%);
-  --font-sans: 'Inter', sans-serif;
+  --font-sans: 'Kalam', cursive;
   --font-serif: 'Caveat', cursive;
   --font-mono: 'Menlo', monospace;
   --radius: 0.75rem;
@@ -168,6 +168,17 @@
     font-family: 'Caveat', cursive;
     font-weight: 600;
     letter-spacing: 0.5px;
+  }
+
+  /* Body text with cookie-friendly font */
+  body {
+    font-family: 'Kalam', cursive;
+    font-weight: 400;
+  }
+
+  /* Specific text styling for better cookie aesthetics */
+  p, span, div {
+    font-family: 'Kalam', cursive;
   }
   
   /* Smooth animations for cards */

@@ -51,7 +51,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       // Create categories
       const categoriesData = [
-        { name: "Le Cookie du Moment", slug: "cookie-moment", description: "Notre création quotidienne unique" },
         { name: "Les Cookies Fourrés", slug: "cookies-fourres", description: "Onctueux et généreux en garniture" },
         { name: "Les Cookies Gourmets", slug: "cookies-gourmets", description: "Nos recettes d'exception" },
         { name: "Les Cookies Pizzas", slug: "cookies-pizzas", description: "Format familial pour 8 personnes" },
@@ -79,7 +78,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           slug: "noisette-gourmande",
           description: "Pâte à cookie aux brisures de chocolat au lait, praliné noisette, chocolat noisette et noisettes caramélisées.",
           price: "12.90",
-          categoryId: categoryMap["cookie-moment"],
+          categoryId: categoryMap["cookies-gourmets"],
           imageUrl: "https://images.unsplash.com/photo-1570197788417-0e82375c9371?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
           ingredients: "Farine, beurre de Bretagne, œufs frais, chocolat au lait, noisettes, praliné noisette",
           allergens: ["Œufs", "Fruits à coque", "Lactose", "Gluten"],

@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center cookie-texture">
+    <section className="relative min-h-[70vh] lg:min-h-[80vh] flex items-center cookie-texture">
       {/* Hero background image with warm cookies */}
       <div 
         className="absolute inset-0 z-0 opacity-30"

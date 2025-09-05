@@ -30,7 +30,7 @@ export default function Header() {
             <div className="flex items-center">
               <Sheet>
                 <SheetTrigger asChild>
-                  <Button variant="outline" size="sm" className="text-foreground border-foreground/20 hover:bg-primary hover:text-primary-foreground" data-testid="button-menu">
+                  <Button variant="ghost" size="sm" className="text-black hover:bg-gray-100" data-testid="button-menu">
                     <i className="fas fa-bars text-lg"></i>
                   </Button>
                 </SheetTrigger>
@@ -62,7 +62,7 @@ export default function Header() {
                   <img 
                     src={logoPath} 
                     alt="MS Gourmets Logo" 
-                    className="h-16 w-16 object-cover rounded-full shadow-lg border-2 border-primary/20 hover:scale-105 transition-transform"
+                    className="h-20 w-20 object-cover rounded-full border-2 border-primary/20 hover:scale-105 transition-transform"
                     data-testid="img-logo"
                   />
                 </div>
@@ -74,9 +74,9 @@ export default function Header() {
               {/* Avatar utilisateur */}
               {isAuthenticated ? (
                 <Link href="/dashboard">
-                  <Button variant="ghost" size="sm" className="p-2 rounded-full hover:bg-primary/10" data-testid="button-user-avatar">
-                    <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center">
-                      <i className="fas fa-user text-primary"></i>
+                  <Button variant="ghost" size="sm" className="p-2 rounded-full hover:bg-gray-100" data-testid="button-user-avatar">
+                    <div className="w-8 h-8 rounded-full flex items-center justify-center">
+                      <i className="fas fa-user text-black text-lg"></i>
                     </div>
                   </Button>
                 </Link>
@@ -84,12 +84,12 @@ export default function Header() {
                 <Button 
                   variant="ghost" 
                   size="sm"
-                  className="p-2 rounded-full hover:bg-primary/10"
+                  className="p-2 rounded-full hover:bg-gray-100"
                   onClick={() => window.location.href = "/api/login"}
                   data-testid="button-login-avatar"
                 >
-                  <div className="w-8 h-8 bg-muted rounded-full flex items-center justify-center">
-                    <i className="fas fa-user text-muted-foreground"></i>
+                  <div className="w-8 h-8 rounded-full flex items-center justify-center">
+                    <i className="fas fa-user text-black text-lg"></i>
                   </div>
                 </Button>
               )}
@@ -98,12 +98,12 @@ export default function Header() {
               <Button 
                 variant="ghost" 
                 size="sm" 
-                className="relative p-2 rounded-full hover:bg-primary/10"
+                className="relative p-2 rounded-full hover:bg-gray-100"
                 onClick={() => setIsOpen(true)}
                 data-testid="button-cart"
               >
                 <div className="w-8 h-8 flex items-center justify-center">
-                  <i className="fas fa-shopping-bag text-foreground text-lg"></i>
+                  <i className="fas fa-shopping-bag text-black text-lg"></i>
                   {itemCount > 0 && (
                     <Badge 
                       className="absolute -top-1 -right-1 h-5 w-5 p-0 flex items-center justify-center text-xs bg-primary text-primary-foreground"
