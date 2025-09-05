@@ -59,15 +59,16 @@ export default function Header() {
               {/* Account Button */}
               {isAuthenticated ? (
                 <Link href="/account">
-                  <Button variant="ghost" size="sm" data-testid="button-account">
+                  <Button variant="outline" size="sm" className="text-foreground border-foreground/20 hover:bg-primary hover:text-primary-foreground" data-testid="button-account">
                     <i className="fas fa-user mr-2"></i>
                     Mon Compte
                   </Button>
                 </Link>
               ) : (
                 <Button 
-                  variant="ghost" 
+                  variant="outline" 
                   size="sm" 
+                  className="text-foreground border-foreground/20 hover:bg-primary hover:text-primary-foreground"
                   onClick={() => window.location.href = "/api/login"}
                   data-testid="button-login"
                 >
@@ -78,16 +79,16 @@ export default function Header() {
               
               {/* Cart Button */}
               <Button 
-                variant="ghost" 
+                variant="outline" 
                 size="sm" 
-                className="relative"
+                className="relative text-foreground border-foreground/20 hover:bg-primary hover:text-primary-foreground"
                 onClick={() => setIsOpen(true)}
                 data-testid="button-cart"
               >
                 <i className="fas fa-shopping-bag"></i>
                 {itemCount > 0 && (
                   <Badge 
-                    className="absolute -top-2 -right-2 h-5 w-5 p-0 flex items-center justify-center text-xs bg-primary"
+                    className="absolute -top-2 -right-2 h-5 w-5 p-0 flex items-center justify-center text-xs bg-primary text-primary-foreground"
                     data-testid="badge-cart-count"
                   >
                     {itemCount}
@@ -98,8 +99,8 @@ export default function Header() {
               {/* Mobile Menu */}
               <Sheet>
                 <SheetTrigger asChild>
-                  <Button variant="ghost" size="sm" className="md:hidden" data-testid="button-mobile-menu">
-                    <i className="fas fa-bars"></i>
+                  <Button variant="outline" size="sm" className="md:hidden text-foreground border-foreground/20 hover:bg-primary hover:text-primary-foreground" data-testid="button-mobile-menu">
+                    <i className="fas fa-bars text-lg"></i>
                   </Button>
                 </SheetTrigger>
                 <SheetContent>
