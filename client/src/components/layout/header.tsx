@@ -66,12 +66,14 @@ export default function Header() {
             <div className="absolute left-1/2 transform -translate-x-1/2">
               <Link href="/">
                 <div className="flex items-center" data-testid="link-home">
-                  <img 
-                    src={logoPath} 
-                    alt="MS Gourmets Logo" 
-                    className="h-20 w-20 object-cover rounded-full border-2 border-primary/20 hover:scale-105 transition-transform"
-                    data-testid="img-logo"
-                  />
+                  <div className="h-20 w-20 rounded-full bg-primary/10 flex items-center justify-center hover:scale-105 transition-transform">
+                    <img 
+                      src={logoPath} 
+                      alt="MS Gourmets Logo" 
+                      className="h-16 w-16 object-cover rounded-full"
+                      data-testid="img-logo"
+                    />
+                  </div>
                 </div>
               </Link>
             </div>

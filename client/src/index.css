@@ -87,4 +87,17 @@
     transform: translateY(-4px);
     box-shadow: 0 10px 25px rgba(0,0,0,0.1);
   }
+  
+  .animate-scroll {
+    animation: scroll 15s linear infinite;
+  }
+  
+  @keyframes scroll {
+    0% {
+      transform: translateX(100%);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
 }
