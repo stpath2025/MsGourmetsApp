@@ -30,7 +30,7 @@ export default function Header() {
         </div>
       </div>
       
-      <header className="sticky top-0 z-40 nav-sticky border-b border-border">
+      <header className="sticky top-0 z-40 bg-background border-b border-border">
         <div className="container mx-auto px-4 py-6">
           <nav className="flex items-center justify-between">
             {/* Menu Hamburger à gauche */}
