@@ -24,9 +24,9 @@ export default function Header() {
   return (
     <>
       {/* Barre de notification en haut */}
-      <div className="bg-primary text-primary-foreground text-center py-2 text-sm font-medium">
-        <div className="animate-pulse">
-          🚀 Nos cookies sont livrés jusqu'à vous en moins de 48h 🚀
+      <div className="bg-primary text-primary-foreground text-center py-2 text-sm font-medium overflow-hidden">
+        <div className="animate-scroll whitespace-nowrap">
+          Nos cookies sont livrés jusqu'à vous en moins de 48h - Livraison gratuite dès 30€ - Fabriqué artisanalement à Valenciennes
         </div>
       </div>
       
@@ -37,8 +37,8 @@ export default function Header() {
             <div className="flex items-center">
               <Sheet>
                 <SheetTrigger asChild>
-                  <Button variant="ghost" size="sm" className="text-black hover:bg-gray-100" data-testid="button-menu">
-                    <i className="fas fa-bars text-lg text-black"></i>
+                  <Button variant="ghost" size="sm" className="hover:bg-gray-100" data-testid="button-menu">
+                    <i className="fas fa-bars text-xl font-black" style={{color: '#000'}}></i>
                   </Button>
                 </SheetTrigger>
                 <SheetContent side="left">
@@ -83,7 +83,7 @@ export default function Header() {
                 <Link href="/dashboard">
                   <Button variant="ghost" size="sm" className="p-2 rounded-full hover:bg-gray-100" data-testid="button-user-avatar">
                     <div className="w-8 h-8 rounded-full flex items-center justify-center">
-                      <i className="fas fa-user text-black text-lg font-bold"></i>
+                      <i className="fas fa-user text-xl font-black" style={{color: '#000'}}></i>
                     </div>
                   </Button>
                 </Link>
@@ -96,7 +96,7 @@ export default function Header() {
                   data-testid="button-login-avatar"
                 >
                   <div className="w-8 h-8 rounded-full flex items-center justify-center">
-                    <i className="fas fa-user text-black text-lg"></i>
+                    <i className="fas fa-user text-xl font-black" style={{color: '#000'}}></i>
                   </div>
                 </Button>
               )}
@@ -110,7 +110,7 @@ export default function Header() {
                 data-testid="button-cart"
               >
                 <div className="w-8 h-8 flex items-center justify-center">
-                  <i className="fas fa-shopping-bag text-black text-lg font-bold"></i>
+                  <i className="fas fa-shopping-bag text-xl font-black" style={{color: '#000'}}></i>
                   {itemCount > 0 && (
                     <Badge 
                       className="absolute -top-1 -right-1 h-5 w-5 p-0 flex items-center justify-center text-xs bg-primary text-primary-foreground"

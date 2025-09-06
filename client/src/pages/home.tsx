@@ -62,99 +62,30 @@ export default function Home() {
               Préparé fraîchement sans sucres raffinés avec des ingrédients de qualité ! 
               Tous nos pralinés, nos pâtes à tartiner et nos caramels sont faits maison.
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
               <div className="text-center">
-                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
                   <i className="fas fa-cookie-bite text-2xl text-primary"></i>
                 </div>
-                <h3 className="font-serif font-semibold text-lg mb-2">Artisanal</h3>
+                <h3 className="font-serif font-semibold text-lg mb-1">Artisanal</h3>
                 <p className="text-muted-foreground text-sm">Fait main avec passion</p>
               </div>
               <div className="text-center">
-                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
                   <i className="fas fa-leaf text-2xl text-primary"></i>
                 </div>
-                <h3 className="font-serif font-semibold text-lg mb-2">Ingrédients Premium</h3>
+                <h3 className="font-serif font-semibold text-lg mb-1">Ingrédients Premium</h3>
                 <p className="text-muted-foreground text-sm">Sélectionnés avec soin</p>
               </div>
               <div className="text-center">
-                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
                   <i className="fas fa-heart text-2xl text-primary"></i>
                 </div>
-                <h3 className="font-serif font-semibold text-lg mb-2">Avec Amour</h3>
+                <h3 className="font-serif font-semibold text-lg mb-1">Avec Amour</h3>
                 <p className="text-muted-foreground text-sm">Chaque cookie est unique</p>
               </div>
             </div>
           </div>
-        </div>
-      </section>
-      
-      {/* Featured Product Section */}
-      <section className="py-20 bg-card">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-serif font-bold text-foreground mb-4">Le Cookie du Moment</h2>
-            <p className="text-muted-foreground text-lg">Notre création spéciale, mise à jour quotidiennement</p>
-          </div>
-          
-          {featuredLoading ? (
-            <div className="max-w-4xl mx-auto">
-              <div className="bg-background rounded-2xl overflow-hidden shadow-xl animate-pulse">
-                <div className="md:flex">
-                  <div className="md:w-1/2 bg-muted h-80"></div>
-                  <div className="md:w-1/2 p-8">
-                    <div className="h-8 bg-muted rounded mb-4"></div>
-                    <div className="h-4 bg-muted rounded mb-6"></div>
-                    <div className="h-6 bg-muted rounded mb-6 w-20"></div>
-                    <div className="h-12 bg-muted rounded"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ) : featuredProduct ? (
-            <div className="max-w-4xl mx-auto">
-              <div className="bg-background rounded-2xl overflow-hidden shadow-xl">
-                <div className="md:flex">
-                  <div className="md:w-1/2">
-                    <img 
-                      src={featuredProduct.imageUrl} 
-                      alt={featuredProduct.name} 
-                      className="w-full h-80 md:h-full object-cover"
-                      data-testid="img-featured-product"
-                    />
-                  </div>
-                  <div className="md:w-1/2 p-8 flex flex-col justify-center">
-                    <h3 className="text-3xl font-serif font-bold text-foreground mb-4" data-testid="text-featured-name">
-                      {featuredProduct.name}
-                    </h3>
-                    <p className="text-muted-foreground mb-6" data-testid="text-featured-description">
-                      {featuredProduct.description}
-                    </p>
-                    
-                    <div className="flex items-center justify-between mb-6">
-                      <span className="text-3xl font-bold text-primary" data-testid="text-featured-price">
-                        {parseFloat(featuredProduct.price).toFixed(2)} €
-                      </span>
-                      {featuredProduct.allergens && featuredProduct.allergens.length > 0 && (
-                        <div className="flex items-center space-x-2 text-sm text-muted-foreground">
-                          <i className="fas fa-exclamation-triangle"></i>
-                          <span data-testid="text-featured-allergens">
-                            {featuredProduct.allergens.join(", ")}
-                          </span>
-                        </div>
-                      )}
-                    </div>
-                    
-                    <ProductCard product={featuredProduct} showImage={false} />
-                  </div>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div className="text-center text-muted-foreground">
-              <p>Aucun cookie du moment disponible</p>
-            </div>
-          )}
         </div>
       </section>
       
@@ -219,20 +150,23 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Notre Histoire Section */}
-      <section className="py-20 bg-card">
+      {/* À propos - Aperçu Section */}
+      <section className="py-16 bg-card">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div>
-                <h2 className="text-4xl font-serif font-bold text-foreground mb-6">Notre Histoire</h2>
-                <p className="text-muted-foreground mb-8 leading-relaxed">
+                <h2 className="text-3xl font-serif font-bold text-foreground mb-6">Notre Histoire</h2>
+                <p className="text-muted-foreground mb-6 leading-relaxed">
                   Nous c'est MS ! Et tout a commencé dans notre cuisine, autour d'un four chaud, d'un parfum de vanille et de chocolat, et de rires partagés avec nos proches. Chaque fournée de cookies était l'occasion de rassembler, de créer des souvenirs et d'offrir un petit moment de bonheur.
+                </p>
+                <p className="text-muted-foreground mb-8 leading-relaxed">
+                  De cette passion familiale est née MS Gourmets, où chaque cookie raconte une histoire de tradition, de qualité et d'amour du bien-faire. Basés à Valenciennes, nous perpétuons l'art de la pâtisserie artisanale.
                 </p>
                 <Link href="/about">
                   <Button variant="outline" size="lg" data-testid="button-about">
                     <i className="fas fa-book-open mr-2"></i>
-                    Découvrir Notre Histoire
+                    Découvrir Notre Histoire Complète
                   </Button>
                 </Link>
               </div>
