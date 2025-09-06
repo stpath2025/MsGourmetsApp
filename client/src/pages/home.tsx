@@ -6,6 +6,7 @@ import HeroSection from "@/components/hero-section";
 import ProductCard from "@/components/product/product-card";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import ReviewsCarousel from "@/components/reviews-carousel";
 import { useToast } from "@/hooks/use-toast";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { useEffect } from "react";
@@ -184,96 +185,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Avis Clients Section */}
+      {/* Vos Avis Section */}
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-serif font-bold text-foreground mb-4">Avis Clients</h2>
+            <h2 className="text-4xl font-serif font-bold text-foreground mb-4">Vos Avis</h2>
             <p className="text-muted-foreground text-lg">Ce que nos clients disent de nos créations</p>
           </div>
           
-          {/* Reviews Display */}
-          <div className="max-w-4xl mx-auto mb-12">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <Card>
-                <CardContent className="p-6">
-                  <div className="flex items-center mb-4">
-                    <div className="flex text-yellow-400">
-                      {[...Array(5)].map((_, i) => (
-                        <i key={i} className="fas fa-star"></i>
-                      ))}
-                    </div>
-                  </div>
-                  <p className="text-muted-foreground mb-4 italic">
-                    "Des cookies absolument délicieux ! La texture est parfaite et les saveurs sont 
-                    incroyables. Je recommande vivement !"
-                  </p>
-                  <div className="flex items-center">
-                    <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mr-3">
-                      <i className="fas fa-user text-primary"></i>
-                    </div>
-                    <div>
-                      <p className="font-semibold text-sm">Marie L.</p>
-                      <p className="text-xs text-muted-foreground">Cliente vérifiée</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardContent className="p-6">
-                  <div className="flex items-center mb-4">
-                    <div className="flex text-yellow-400">
-                      {[...Array(5)].map((_, i) => (
-                        <i key={i} className="fas fa-star"></i>
-                      ))}
-                    </div>
-                  </div>
-                  <p className="text-muted-foreground mb-4 italic">
-                    "Mes enfants adorent ! Chaque commande est une fête. Merci pour ces moments 
-                    de bonheur gourmand."
-                  </p>
-                  <div className="flex items-center">
-                    <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mr-3">
-                      <i className="fas fa-user text-primary"></i>
-                    </div>
-                    <div>
-                      <p className="font-semibold text-sm">Pierre D.</p>
-                      <p className="text-xs text-muted-foreground">Client fidèle</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardContent className="p-6">
-                  <div className="flex items-center mb-4">
-                    <div className="flex text-yellow-400">
-                      {[...Array(5)].map((_, i) => (
-                        <i key={i} className="fas fa-star"></i>
-                      ))}
-                    </div>
-                  </div>
-                  <p className="text-muted-foreground mb-4 italic">
-                    "Une découverte extraordinaire ! La qualité artisanale se ressent dans chaque 
-                    bouchée. Bravo !"
-                  </p>
-                  <div className="flex items-center">
-                    <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mr-3">
-                      <i className="fas fa-user text-primary"></i>
-                    </div>
-                    <div>
-                      <p className="font-semibold text-sm">Sarah M.</p>
-                      <p className="text-xs text-muted-foreground">Nouvelle cliente</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
+          <ReviewsCarousel />
 
           {/* Leave Review Call-to-Action */}
-          <div className="text-center">
+          <div className="text-center mt-12">
             <div className="max-w-2xl mx-auto">
               <h3 className="text-2xl font-serif font-semibold mb-4">Partagez votre expérience</h3>
               <p className="text-muted-foreground mb-6">
