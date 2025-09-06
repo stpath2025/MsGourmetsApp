@@ -64,6 +64,10 @@ export default function Footer() {
                 </a>
               </li>
               <li className="flex items-center">
+                <i className="fas fa-map-marker-alt mr-2 text-primary"></i>
+                <span className="text-background/70">Valenciennes</span>
+              </li>
+              <li className="flex items-center">
                 <i className="fab fa-instagram mr-2 text-primary"></i>
                 <a href="#" className="hover:text-primary transition-colors" data-testid="link-instagram-footer">
                   Instagram

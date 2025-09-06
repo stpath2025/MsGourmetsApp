@@ -40,7 +40,7 @@ function Router() {
           <Route path="/dashboard" component={Dashboard} />
           <Route path="/admin" component={AdminDashboard} />
           <Route path="/contact" component={Contact} />
-          <Route component={NotFound} />
+          <Route path="*" component={() => <Home />} />
         </>
       )}
     </Switch>

@@ -83,7 +83,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           ingredients: "Farine, beurre de Bretagne, œufs frais, chocolat au lait, noisettes, praliné noisette",
           allergens: ["Œufs", "Fruits à coque", "Lactose", "Gluten"],
           isFeatured: true,
-          stock: 50,
+
         },
         {
           name: "Pistache Caramel",
@@ -94,7 +94,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           imageUrl: "https://images.unsplash.com/photo-1486427944299-d1955d23e34d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
           ingredients: "Farine, beurre de Bretagne, œufs frais, pistaches, pâte à tartiner pistache, caramel vanille",
           allergens: ["Œufs", "Fruits à coque", "Lactose", "Gluten"],
-          stock: 30,
+
         },
         {
           name: "Noix de Pécan",
@@ -105,7 +105,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           imageUrl: "https://images.unsplash.com/photo-1583743089695-4b816a340f82?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
           ingredients: "Farine, beurre de Bretagne, œufs frais, chocolat au lait, noix de pécan, caramel vanille",
           allergens: ["Œufs", "Fruits à coque", "Lactose", "Gluten"],
-          stock: 25,
+
         },
         {
           name: "Tout-Choco Bueno",
@@ -116,7 +116,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           imageUrl: "https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
           ingredients: "Farine, beurre de Bretagne, œufs frais, chocolat, Kinder Bueno",
           allergens: ["Œufs", "Fruits à coque", "Lactose", "Gluten"],
-          stock: 20,
+
         },
         {
           name: "Le Classique",
@@ -127,7 +127,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           imageUrl: "https://images.unsplash.com/photo-1570197788417-0e82375c9371?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
           ingredients: "Farine sans gluten, beurre AOP, œufs frais, chocolat au lait, chocolat noir, sucre non raffiné",
           allergens: ["Œufs", "Lactose"],
-          stock: 50,
+
         },
         {
           name: "Le Bueno",
@@ -138,7 +138,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           imageUrl: "https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
           ingredients: "Farine sans gluten, beurre AOP, œufs frais, chocolat au lait, noisettes entières, crème noisettes maison",
           allergens: ["Œufs", "Fruits à coque", "Lactose"],
-          stock: 30,
+
         },
         {
           name: "Le Double Speculoos",
@@ -149,7 +149,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           imageUrl: "https://images.unsplash.com/photo-1486427944299-d1955d23e34d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
           ingredients: "Farine sans gluten, beurre AOP, œufs frais, biscuits Speculoos, pâte à tartiner Speculoos",
           allergens: ["Œufs", "Lactose"],
-          stock: 25,
+
         },
         {
           name: "Le Cacahuète",
@@ -160,7 +160,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           imageUrl: "https://images.unsplash.com/photo-1583743089695-4b816a340f82?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
           ingredients: "Farine sans gluten, beurre AOP, œufs frais, chocolat au lait, praliné cacahuètes maison, caramel vanille maison, cacahuètes caramélisées",
           allergens: ["Œufs", "Fruits à coque", "Lactose"],
-          stock: 20,
+
         },
         {
           name: "Le Pécan-Caramel",
@@ -171,7 +171,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
           imageUrl: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
           ingredients: "Farine sans gluten, beurre AOP, œufs frais, chocolat au lait, praliné pécan maison, caramel vanille maison, noix de pécan caramélisées",
           allergens: ["Œufs", "Fruits à coque", "Lactose"],
-          stock: 15,
         },
         {
           name: "Le Pistache-Caramel",
@@ -182,7 +181,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           imageUrl: "https://images.unsplash.com/photo-1486427944299-d1955d23e34d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
           ingredients: "Farine sans gluten, beurre AOP, œufs frais, pistaches, crème pistache maison, caramel vanille maison, pistaches entières",
           allergens: ["Œufs", "Fruits à coque", "Lactose"],
-          stock: 25,
+
         },
         {
           name: "Le Tout-Choco",
@@ -193,7 +192,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           imageUrl: "https://images.unsplash.com/photo-1570197788417-0e82375c9371?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
           ingredients: "Farine sans gluten, beurre AOP, œufs frais, cacao, chocolat noir, crème noisettes maison, noisettes caramélisées, fleur de sel",
           allergens: ["Œufs", "Fruits à coque", "Lactose"],
-          stock: 30,
+
         },
         {
           name: "Le Noisette",
@@ -204,7 +203,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           imageUrl: "https://images.unsplash.com/photo-1570197788417-0e82375c9371?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
           ingredients: "Farine sans gluten, beurre AOP, œufs frais, chocolat au lait, praliné noisette maison, gianduja maison, noisettes caramélisées, fleur de sel",
           allergens: ["Œufs", "Fruits à coque", "Lactose"],
-          stock: 25,
+
         },
         {
           name: "Cookie-Pizza Speculoos",

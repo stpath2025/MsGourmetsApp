@@ -23,15 +23,22 @@ export default function Header() {
 
   return (
     <>
+      {/* Barre de notification en haut */}
+      <div className="bg-primary text-primary-foreground text-center py-2 text-sm font-medium">
+        <div className="animate-pulse">
+          🚀 Nos cookies sont livrés jusqu'à vous en moins de 48h 🚀
+        </div>
+      </div>
+      
       <header className="sticky top-0 z-40 nav-sticky border-b border-border">
-        <div className="container mx-auto px-4 py-4">
+        <div className="container mx-auto px-4 py-6">
           <nav className="flex items-center justify-between">
             {/* Menu Hamburger à gauche */}
             <div className="flex items-center">
               <Sheet>
                 <SheetTrigger asChild>
                   <Button variant="ghost" size="sm" className="text-black hover:bg-gray-100" data-testid="button-menu">
-                    <i className="fas fa-bars text-lg"></i>
+                    <i className="fas fa-bars text-lg text-black"></i>
                   </Button>
                 </SheetTrigger>
                 <SheetContent side="left">
@@ -76,7 +83,7 @@ export default function Header() {
                 <Link href="/dashboard">
                   <Button variant="ghost" size="sm" className="p-2 rounded-full hover:bg-gray-100" data-testid="button-user-avatar">
                     <div className="w-8 h-8 rounded-full flex items-center justify-center">
-                      <i className="fas fa-user text-black text-lg"></i>
+                      <i className="fas fa-user text-black text-lg font-bold"></i>
                     </div>
                   </Button>
                 </Link>
@@ -103,7 +110,7 @@ export default function Header() {
                 data-testid="button-cart"
               >
                 <div className="w-8 h-8 flex items-center justify-center">
-                  <i className="fas fa-shopping-bag text-black text-lg"></i>
+                  <i className="fas fa-shopping-bag text-black text-lg font-bold"></i>
                   {itemCount > 0 && (
                     <Badge 
                       className="absolute -top-1 -right-1 h-5 w-5 p-0 flex items-center justify-center text-xs bg-primary text-primary-foreground"
