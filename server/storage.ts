@@ -148,6 +148,7 @@ class MemStorage implements IStorage {
       id: Math.random().toString(36).substr(2, 9),
       ...cartItem,
       userId: cartItem.userId || null,
+      quantity: cartItem.quantity || 1,
       createdAt: new Date(),
     };
     this.cartItems.push(newCartItem);

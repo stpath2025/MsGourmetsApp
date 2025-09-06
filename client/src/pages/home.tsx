@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link } from "wouter";
-import Header from "@/components/layout/header";
-import Footer from "@/components/layout/footer";
+import Header from "@/components/header";
+import Footer from "@/components/footer";
 import HeroSection from "@/components/hero-section";
 import FeaturedProducts from "@/components/featured-products";
 import About from "@/components/about";
